@@ -193,10 +193,10 @@ export default function PlaylistPage() {
       const filtered = filterBeatmapsMatrix(mapsFlatten, filters)
          .map((set) =>
             set.filter((map) => {
-               const isStatusMatch = status
-                  ? status === 'any'
+               const isStatusMatch = queries.status
+                  ? queries.status === 'any'
                      ? true
-                     : map.status === status
+                     : map.status === queries.status
                   : ['ranked', 'approved', 'loved', 'qualified'].includes(map.status)
 
                const isModeMatch = modeMapped ? map.beatmaps.some((b) => b.mode === modeMapped) : true
