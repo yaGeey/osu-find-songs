@@ -9,6 +9,8 @@ export default async function getLDClient() {
 
    const sdkKey = process.env.NODE_ENV === 'production' ? process.env.LD_SDK_KEY! : process.env.LD_SDK_KEY_TEST!
    ldClient = init(sdkKey!, {
+      // Server flags are not evaluated; skip streaming/polling data source connection.
+      offline: true,
       plugins: [
          new Observability({
             // TODO
